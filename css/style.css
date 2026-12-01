@@ -2,19 +2,19 @@
             --cic-hc-navy: #002B49;
             --cic-hc-navy-dark: #001D33;
             --cic-hc-gold: #C5A059;
-            --cic-hc-gold-dark: #BA8F3A;
+            --cic-hc-gold-dark: #A6823B;
             --cic-hc-gold-tint: #F9F5EB;
-            --cic-hc-bg: #F8F9FA;
+            --cic-hc-surface-soft: #F4F6F8;
             --cic-hc-surface: #FFFFFF;
-            --cic-hc-text: #212529;
-            --cic-hc-text-secondary: #495057;
-            --cic-hc-border: #DEE2E6;
-            --cic-hc-border-strong: #CED4DA;
+            --cic-hc-text: #1A1A1A;
+            --cic-hc-text-secondary: #4A5568;
+            --cic-hc-border: #D9E1E8;
+            --cic-hc-border-strong: #C2CDD6;
             --cic-hc-transition: 0.25s ease;
         }
 
         .cic-hc-wrapper {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
             background-color: transparent;
             color: var(--cic-hc-text);
             line-height: 1.6;
@@ -25,13 +25,15 @@
             box-sizing: border-box;
         }
 
-        .cic-hc-wrapper *, .cic-hc-wrapper *::before, .cic-hc-wrapper *::after {
+        .cic-hc-wrapper *,
+        .cic-hc-wrapper *::before,
+        .cic-hc-wrapper *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        /* Encabezado Institucional de Sección */
+        /* Encabezado institucional de la sección */
         .cic-hc-header-box {
             background-color: var(--cic-hc-surface);
             border: 1px solid var(--cic-hc-border);
@@ -78,7 +80,35 @@
             line-height: 1.7;
         }
 
-        /* Panel de Controles y Búsqueda */
+        .cic-hc-header-actions {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cic-hc-btn-subtle {
+            background-color: var(--cic-hc-surface-soft);
+            color: var(--cic-hc-navy);
+            border: 1px solid var(--cic-hc-border-strong);
+            border-left: 3px solid var(--cic-hc-gold);
+            padding: 0.48rem 1rem;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color var(--cic-hc-transition), border-color var(--cic-hc-transition), color var(--cic-hc-transition);
+        }
+
+        .cic-hc-btn-subtle:hover {
+            background-color: var(--cic-hc-gold-tint);
+            border-color: var(--cic-hc-gold);
+            color: var(--cic-hc-navy-dark);
+        }
+
+        /* Controles de búsqueda, filtro y vista */
         .cic-hc-controls {
             background-color: var(--cic-hc-surface);
             border: 1px solid var(--cic-hc-border);
@@ -122,7 +152,7 @@
             font-family: inherit;
             font-size: 0.92rem;
             color: var(--cic-hc-text);
-            background-color: var(--cic-hc-bg);
+            background-color: var(--cic-hc-surface-soft);
             border: 1px solid var(--cic-hc-border-strong);
             border-radius: 4px;
             transition: border-color var(--cic-hc-transition), background-color var(--cic-hc-transition);
@@ -161,7 +191,7 @@
         }
 
         .cic-hc-toggle-btn:hover {
-            background-color: var(--cic-hc-bg);
+            background-color: var(--cic-hc-surface-soft);
         }
 
         .cic-hc-toggle-btn.cic-hc-active {
@@ -170,7 +200,7 @@
             font-weight: 700;
         }
 
-        /* Barra de Estado */
+        /* Barra de estado */
         .cic-hc-status-bar {
             display: flex;
             flex-wrap: wrap;
@@ -213,7 +243,7 @@
             background-color: var(--cic-hc-surface);
         }
 
-        /* Cuadrícula de Tarjetas con Retrato Destacado */
+        /* Vista en cuadrícula */
         .cic-hc-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -237,7 +267,7 @@
             border-color: var(--cic-hc-gold);
         }
 
-        /* Retrato Institucional Prominente */
+        /* Retrato institucional destacado */
         .cic-hc-portrait-box {
             height: 240px;
             background: linear-gradient(135deg, var(--cic-hc-navy) 0%, var(--cic-hc-navy-dark) 100%);
@@ -258,7 +288,6 @@
             letter-spacing: 0.05em;
             line-height: 1;
             margin-bottom: 0.5rem;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
         }
 
         .cic-hc-portrait-badge {
@@ -266,7 +295,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.92);
             background-color: rgba(0, 0, 0, 0.3);
             padding: 0.35rem 0.9rem;
             border-radius: 3px;
@@ -338,7 +367,7 @@
             color: #FFFFFF;
         }
 
-        /* Vista Línea de Tiempo */
+        /* Vista en línea de tiempo */
         .cic-hc-timeline {
             display: none;
             position: relative;
@@ -373,7 +402,7 @@
             height: 19px;
             border-radius: 50%;
             background-color: var(--cic-hc-gold);
-            border: 4px solid var(--cic-hc-bg);
+            border: 4px solid var(--cic-hc-surface-soft);
             box-shadow: 0 0 0 2px var(--cic-hc-navy);
         }
 
@@ -435,7 +464,7 @@
             align-self: center;
         }
 
-        /* Estado Vacío */
+        /* Estado sin resultados */
         .cic-hc-empty {
             display: none;
             background-color: var(--cic-hc-surface);
@@ -459,11 +488,11 @@
             margin: 0 auto 1.25rem auto;
         }
 
-        /* Ventana Modal de Semblanza */
+        /* Ventanas modales */
         .cic-hc-modal-backdrop {
             position: fixed;
             inset: 0;
-            background-color: rgba(0, 29, 51, 0.7);
+            background-color: rgba(0, 29, 51, 0.72);
             z-index: 99999;
             display: flex;
             align-items: center;
@@ -559,18 +588,27 @@
             background-color: transparent;
             border: 1px solid rgba(255, 255, 255, 0.45);
             color: #FFFFFF;
-            padding: 0.45rem 0.95rem;
+            width: 36px;
+            height: 36px;
+            padding: 0;
             border-radius: 4px;
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
             cursor: pointer;
             transition: background-color var(--cic-hc-transition), border-color var(--cic-hc-transition);
         }
 
         .cic-hc-modal-close-top:hover {
-            background-color: rgba(255, 255, 255, 0.12);
+            background-color: rgba(255, 255, 255, 0.14);
             border-color: #FFFFFF;
+        }
+
+        .cic-hc-modal-close-top svg {
+            width: 18px;
+            height: 18px;
+            display: block;
         }
 
         .cic-hc-modal-content {
@@ -607,7 +645,7 @@
         }
 
         .cic-hc-modal-footer-bar {
-            background-color: var(--cic-hc-bg);
+            background-color: var(--cic-hc-surface-soft);
             border-top: 1px solid var(--cic-hc-border);
             padding: 1rem 2rem;
             display: flex;
@@ -631,37 +669,223 @@
             background-color: var(--cic-hc-navy-dark);
         }
 
+        /* Gráfica de pastel y detalle por área del conocimiento */
+        .cic-hc-chart-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .cic-hc-chart-svg-wrap {
+            flex: 0 0 220px;
+            width: 220px;
+            height: 220px;
+        }
+
+        .cic-hc-pie-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .cic-hc-pie-slice {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            transform-origin: 110px 110px;
+        }
+
+        .cic-hc-pie-slice:hover,
+        .cic-hc-pie-slice.cic-hc-slice-active {
+            transform: scale(1.04);
+        }
+
+        .cic-hc-pie-center-label {
+            font-family: inherit;
+            font-size: 24px;
+            font-weight: 700;
+            fill: var(--cic-hc-navy);
+            text-anchor: middle;
+        }
+
+        .cic-hc-pie-center-sub {
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            fill: var(--cic-hc-text-secondary);
+            text-anchor: middle;
+        }
+
+        .cic-hc-chart-legend {
+            flex: 1 1 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .cic-hc-legend-item {
+            background-color: var(--cic-hc-surface-soft);
+            border: 1px solid var(--cic-hc-border);
+            border-radius: 4px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: border-color var(--cic-hc-transition), background-color var(--cic-hc-transition), box-shadow var(--cic-hc-transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .cic-hc-legend-item:hover,
+        .cic-hc-legend-item.cic-hc-legend-active {
+            background-color: var(--cic-hc-surface);
+            border-color: var(--cic-hc-navy);
+            box-shadow: 0 3px 10px rgba(0, 43, 73, 0.08);
+        }
+
+        .cic-hc-legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            margin-top: 0.22rem;
+        }
+
+        .cic-hc-legend-info {
+            flex: 1;
+        }
+
+        .cic-hc-legend-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--cic-hc-navy);
+            line-height: 1.3;
+            margin-bottom: 0.2rem;
+        }
+
+        .cic-hc-legend-stats {
+            font-size: 0.82rem;
+            color: var(--cic-hc-text-secondary);
+            font-weight: 500;
+        }
+
+        .cic-hc-area-detail-box {
+            background-color: var(--cic-hc-surface-soft);
+            border: 1px solid var(--cic-hc-border);
+            border-left: 4px solid var(--cic-hc-gold);
+            border-radius: 4px;
+            padding: 1.15rem 1.35rem;
+        }
+
+        .cic-hc-area-detail-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--cic-hc-border);
+        }
+
+        .cic-hc-area-detail-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--cic-hc-navy);
+        }
+
+        .cic-hc-area-names-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.45rem 1.25rem;
+        }
+
+        .cic-hc-area-names-list li {
+            font-size: 0.88rem;
+            color: var(--cic-hc-text);
+            line-height: 1.45;
+        }
+
+        .cic-hc-area-names-list li span {
+            color: var(--cic-hc-text-secondary);
+            font-size: 0.82rem;
+        }
+
+        /* Adaptación para dispositivos móviles */
         @media (max-width: 768px) {
             .cic-hc-wrapper {
-                padding: 1rem 0.5rem;
+                padding: 1.25rem 0.75rem;
             }
+
             .cic-hc-header-box {
-                padding: 1.5rem;
+                padding: 1.5rem 1.25rem;
             }
+
             .cic-hc-title {
-                font-size: 1.65rem;
+                font-size: 1.55rem;
             }
+
             .cic-hc-controls {
                 flex-direction: column;
                 align-items: stretch;
+                padding: 1rem;
+                gap: 0.9rem;
             }
-            .cic-hc-search-group, .cic-hc-filter-group {
+
+            .cic-hc-search-group,
+            .cic-hc-filter-group {
                 flex: 0;
-                width: 100%;
             }
+
             .cic-hc-toggle-group {
                 width: 100%;
             }
+
             .cic-hc-toggle-btn {
                 flex: 1;
+                padding: 0 0.65rem;
+                font-size: 0.8rem;
             }
+
             .cic-hc-grid {
                 grid-template-columns: 1fr;
+                gap: 1.25rem;
             }
+
+            .cic-hc-portrait-box {
+                height: 200px;
+            }
+
+            .cic-hc-timeline {
+                padding-left: 1.75rem;
+            }
+
+            .cic-hc-timeline-marker {
+                left: -1.75rem;
+            }
+
+            .cic-hc-timeline-card {
+                padding: 1.15rem;
+            }
+
             .cic-hc-modal-header {
-                padding: 1.35rem;
+                padding: 1.25rem;
             }
+
+            .cic-hc-modal-title {
+                font-size: 1.25rem;
+            }
+
             .cic-hc-modal-content {
-                padding: 1.35rem;
+                padding: 1.25rem;
             }
         }

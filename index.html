@@ -9,25 +9,30 @@
 </head>
 <body>
 
-    <div class="cic-hc-wrapper">
-        
-        <!-- Encabezado Institucional de Sección -->
+     <div class="cic-hc-wrapper" id="cic-hc-section">
+
+        <!-- Encabezado institucional -->
         <header class="cic-hc-header-box">
-            <span class="cic-hc-kicker">Coordinación de la Investigación Científica</span>
-            <h1 class="cic-hc-title" id="cic-hc-heading">Histórico de Coordinadores</h1>
+            <span class="cic-hc-kicker">Coordinación de la Investigación Científica · UNAM</span>
+            <h1 class="cic-hc-title">Histórico de Coordinadores</h1>
             <p class="cic-hc-intro">
-                Desde su creación en 1945, la Coordinación de la Investigación Científica (CIC) de la Universidad Nacional Autónoma de México ha sido encabezada por destacadas personalidades de la ciencia nacional, cuya labor ha impulsado el desarrollo institucional, la descentralización de los polos científicos y el fortalecimiento de los institutos, centros y programas del Subsistema de la Investigación Científica.
+Desde su creación en 1945, la Coordinación de la Investigación Científica (CIC) de la Universidad Nacional Autónoma de México ha sido encabezada por destacadas personalidades de la ciencia nacional, cuya labor ha impulsado el desarrollo institucional, la descentralización de los polos científicos y el fortalecimiento de los institutos, centros y programas del Subsistema de la Investigación Científica.
             </p>
+            <div class="cic-hc-header-actions">
+                <button type="button" class="cic-hc-btn-subtle" id="cic-hc-btn-stats">
+                    Conoce la distribución por área del conocimiento
+                </button>
+            </div>
         </header>
 
-        <!-- Barra de Controles y Filtrado -->
+        <!-- Barra de búsqueda, filtro y cambio de vista -->
         <div class="cic-hc-controls" role="region" aria-label="Herramientas de filtrado y visualización">
             <div class="cic-hc-control-group cic-hc-search-group">
-                <label for="cic-hc-search-input" class="cic-hc-label">Búsqueda por nombre, periodo o entidad</label>
-                <input 
-                    type="text" 
-                    id="cic-hc-search-input" 
-                    class="cic-hc-input" 
+                <label for="cic-hc-search-input" class="cic-hc-label">Búsqueda por nombre, periodo o área</label>
+                <input
+                    type="text"
+                    id="cic-hc-search-input"
+                    class="cic-hc-input"
                     placeholder="Ej. Sandoval Vallarta, 1985, Astronomía, Biotecnología..."
                     autocomplete="off"
                 >
@@ -56,7 +61,7 @@
             </div>
         </div>
 
-        <!-- Barra de Estado -->
+        <!-- Barra de estado de resultados -->
         <div class="cic-hc-status-bar">
             <div class="cic-hc-status-count" id="cic-hc-results-counter">
                 Mostrando <strong>0</strong> coordinadores
@@ -66,13 +71,13 @@
             </button>
         </div>
 
-        <!-- Contenedor Vista Cuadrícula -->
+        <!-- Contenedor de vista en cuadrícula -->
         <div class="cic-hc-grid" id="cic-hc-grid-view"></div>
 
-        <!-- Contenedor Vista Línea de Tiempo -->
+        <!-- Contenedor de vista en línea de tiempo -->
         <div class="cic-hc-timeline" id="cic-hc-timeline-view"></div>
 
-        <!-- Estado sin resultados -->
+        <!-- Estado vacío cuando no hay coincidencias -->
         <div class="cic-hc-empty" id="cic-hc-empty-state">
             <h3>No se encontraron registros coincidentes</h3>
             <p>Ningún titular de la Coordinación coincide con los términos de búsqueda o la época seleccionada.</p>
@@ -81,7 +86,7 @@
 
     </div>
 
-    <!-- Ventana Modal de Semblanza -->
+    <!-- Modal de semblanza académica -->
     <div class="cic-hc-modal-backdrop" id="cic-hc-modal" role="dialog" aria-modal="true" aria-labelledby="cic-hc-modal-coord-name">
         <div class="cic-hc-modal-dialog">
             <div class="cic-hc-modal-header">
@@ -94,8 +99,11 @@
                         <h2 class="cic-hc-modal-title" id="cic-hc-modal-coord-name"></h2>
                     </div>
                 </div>
-                <button type="button" class="cic-hc-modal-close-top" id="cic-hc-modal-close-top" aria-label="Cerrar semblanza">
-                    Cerrar
+                <button type="button" class="cic-hc-modal-close-top" id="cic-hc-modal-close-top" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
@@ -108,6 +116,43 @@
 
             <div class="cic-hc-modal-footer-bar">
                 <button type="button" class="cic-hc-btn-solid" id="cic-hc-modal-close-bottom">Cerrar semblanza</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de gráfica de pastel por área del conocimiento -->
+    <div class="cic-hc-modal-backdrop" id="cic-hc-stats-modal" role="dialog" aria-modal="true" aria-labelledby="cic-hc-stats-modal-title">
+        <div class="cic-hc-modal-dialog">
+            <div class="cic-hc-modal-header">
+                <div class="cic-hc-modal-identity">
+                    <div>
+                        <span class="cic-hc-modal-period-pill">Registro Histórico 1945 - Actualidad</span>
+                        <h2 class="cic-hc-modal-title" id="cic-hc-stats-modal-title">Distribución por Área del Conocimiento</h2>
+                    </div>
+                </div>
+                <button type="button" class="cic-hc-modal-close-top" id="cic-hc-stats-close-top" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="cic-hc-modal-content">
+                <p class="cic-hc-modal-text" style="margin-bottom: 1.5rem;">
+                    Composición disciplinaria de los 19 titulares que han encabezado la Coordinación de la Investigación Científica de la UNAM desde su fundación, agrupados en las tres grandes áreas del conocimiento del Subsistema.
+                </p>
+
+                <div class="cic-hc-chart-layout">
+                    <div class="cic-hc-chart-svg-wrap" id="cic-hc-pie-container"></div>
+                    <div class="cic-hc-chart-legend" id="cic-hc-pie-legend"></div>
+                </div>
+
+                <div class="cic-hc-area-detail-box" id="cic-hc-area-detail"></div>
+            </div>
+
+            <div class="cic-hc-modal-footer-bar">
+                <button type="button" class="cic-hc-btn-solid" id="cic-hc-stats-close-bottom">Cerrar</button>
             </div>
         </div>
     </div>
